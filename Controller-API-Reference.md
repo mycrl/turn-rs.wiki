@@ -77,7 +77,7 @@ Sess {
 
 ## External Controller
 
-## `/auth?addr=[SocketAddr]&name=[String]` `GET`
+### `/auth?addr=[SocketAddr]&name=[String]` `GET`
 > request external authentication.
 > This interface will first try to find the internal static certificate table, if not found, then request the external interface for authentication.
 
