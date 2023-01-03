@@ -75,6 +75,16 @@ Sess {
 }
 ```
 
+### `/user?addr=[SocketAddr]` `DELETE`
+> Delete a node under the user.
+> This will cause all information of the current node to be deleted, including the binding relationship, and at the same time terminate the session of the current node and stop forwarding data.
+
+Response:
+
+```rust
+bool
+```
+
 ## External Controller
 
 ### `/auth?addr=[SocketAddr]&name=[String]` `GET`
