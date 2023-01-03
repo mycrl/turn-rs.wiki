@@ -52,9 +52,9 @@ Response:
 Vec<(String, Vec<SocketAddr>)>
 ```
 
-### `/user?addr=[SocketAddr]` `GET`
-> Get user information.
-> This interface can obtain the user's basic information and assigned information, including the survival time.
+### `/node?addr=[SocketAddr]` `GET`
+> Get node information.
+> This interface can obtain the node basic information and assigned information, including the survival time.
 
 Response:
 
@@ -75,7 +75,7 @@ Sess {
 }
 ```
 
-### `/user?addr=[SocketAddr]` `DELETE`
+### `/node?addr=[SocketAddr]` `DELETE`
 > Delete a node under the user.
 > This will cause all information of the current node to be deleted, including the binding relationship, and at the same time terminate the session of the current node and stop forwarding data.
 
