@@ -49,7 +49,7 @@ Vec<Worker {
 Response:
 
 ```rust
-Vec<(String, Vec<SocketAddr>)>
+HashMap<String, Vec<SocketAddr>>
 ```
 
 ### `/node?addr=[SocketAddr]` `GET`
@@ -59,7 +59,7 @@ Vec<(String, Vec<SocketAddr>)>
 Response:
 
 ```rust
-Sess {
+INode {
     /// Username for the current session.
     username: String,
     /// The user key for the current session.
@@ -85,7 +85,7 @@ Response:
 bool
 ```
 
-## External Controller
+## Hooks
 
 ### `/auth?addr=[SocketAddr]&name=[String]` `GET`
 > request external authentication.
@@ -95,4 +95,48 @@ Response:
 
 ```rust
 String
+```
+
+### `/events?kind=[kind]` `PUT`
+> push event.
+> Only subscribed events are pushed, other events are ignored.
+
+Request:
+
+```rs
+enum Events<'a> {
+    /// allocate request
+    Allocated {
+        addr: &'a SocketAddr,
+        name: &'a str,
+        port: u16,
+    },
+    /// binding request
+    Binding { 
+        addr: &'a SocketAddr 
+    },
+    /// channel binding request
+    ChannelBind {
+        addr: &'a SocketAddr,
+        name: &'a str,
+        number: u16,
+    },
+    /// create permission request
+    CreatePermission {
+        addr: &'a SocketAddr,
+        name: &'a str,
+        relay: &'a SocketAddr,
+    },
+    /// refresh request
+    Refresh {
+        addr: &'a SocketAddr,
+        name: &'a str,
+        time: u32,
+    },
+    /// node exit
+    Abort { 
+        addr: &'a SocketAddr, 
+        name: &'a str 
+    },
+}
 ```
