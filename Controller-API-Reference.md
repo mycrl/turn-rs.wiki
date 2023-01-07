@@ -42,7 +42,7 @@ Vec<Worker {
 }>
 ```
 
-### `/users` `GET`
+### `/users?skip=[number]&limit=[number]` `GET`
 > get user list.
 > This interface returns the username and a list of addresses used by this user.
 
