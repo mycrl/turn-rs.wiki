@@ -9,6 +9,8 @@ Response:
 String
 ```
 
+***
+
 ### `/events?kind=[kind]` `PUT`
 > push event.
 > Only subscribed events are pushed, other events are ignored.
