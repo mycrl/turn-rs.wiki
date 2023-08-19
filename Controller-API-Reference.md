@@ -24,7 +24,7 @@ Stats {
 
 ***
 
-### `/workers` `GET`
+### `/report` `GET`
 > Get a list of workers.
 > Workers are bound to the internal threads of the server. Through this interface, you can get how many threads currently exist in the server, and how much data processing capacity each thread has.
 
