@@ -1,4 +1,3 @@
-```toml
 [turn]
 # turn server realm
 #
@@ -8,6 +7,14 @@
 # this is a good idea to divide the nodes by namespace.
 realm = "localhost"
 
+# turn server listen interfaces
+#
+# The address and port to which the UDP Server is bound. Multiple
+# addresses can be bound at the same time. The binding address supports
+# ipv4 and ipv6.
+[[turn.interfaces]]
+transport = "udp"
+bind = "127.0.0.1:3478"
 # external address
 #
 # specify the node external address and port.
@@ -16,22 +23,10 @@ realm = "localhost"
 # address and service listening port.
 external = "127.0.0.1:3478"
 
-# turn server listen address
-#
-# the address and port bound by UDP Server.
-# currently, it does not support binding multiple
-# addresses at the same time. the bound address
-# supports ipv4 and ipv6.
-listen = "127.0.0.1:3478"
-
-# thread number
-#
-# by default, the thread pool is used to process UDP packets.
-# because UDP uses SysCall to ensure concurrency security,
-# using multiple threads may not bring a very significant
-# performance improvement, but setting the number of CPU
-# cores can process data to the greatest extent package.
-threads = 12
+[[turn.interfaces]]
+transport = "tcp"
+bind = "127.0.0.1:3478"
+external = "127.0.0.1:3478"
 
 [controller]
 # controller bind
@@ -44,6 +39,12 @@ threads = 12
 # through this service, please do not expose it directly to an unsafe
 # environment.
 listen = "127.0.0.1:3000"
+
+# Set the value of the Access-Control-Allow-Origin header.
+#
+# Access-Control-Allow-Origin is a header request that states whether the
+# response is shared with requesting code.
+allow_origin = "localhost"
 
 [hooks]
 # hooks bind uri
@@ -82,4 +83,3 @@ level = "info"
 [auth]
 user1 = "test"
 user2 = "test"
-```
