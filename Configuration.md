@@ -1,3 +1,4 @@
+```toml
 [turn]
 # turn server realm
 #
@@ -83,3 +84,4 @@ level = "info"
 [auth]
 user1 = "test"
 user2 = "test"
+```
