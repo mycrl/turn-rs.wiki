@@ -3,24 +3,15 @@
 
 Response:
 
-```rust
-Stats {
-    /// Software information, usually a name and version string.
-    software: String,
-    /// The listening address of the turn server.
-    bind_address: SocketAddr,
-    /// The external address of the turn server.
-    external_address: SocketAddr,
-    /// The running time of the server, in seconds.
-    uptime: u64,
-    /// Turn server port pool capacity.
-    port_capacity: u16,
-    /// The number of ports that the turn server has classified.
-    port_allocated: u16,
-    /// The partition where the turn server resides.
-    realm: String,
-}
-```
+| field            | type       | description                                             |
+|------------------|------------|---------------------------------------------------------|
+| software         | String     | Software information, usually a name and version string |
+| bind_address     | SocketAddr | The listening address of the turn server                |
+| external_address | SocketAddr | The external address of the turn server                 |
+| uptime           | u64        | The running time of the server, in seconds              |
+| port_capacity    | u16        | Turn server port pool capacity                          |
+| port_allocated   | u16        | The number of ports that the turn server has classified |
+| realm            | String     | The partition where the turn server resides             |
 
 ***
 
@@ -28,19 +19,16 @@ Stats {
 > Get a list of workers.
 > Workers are bound to the internal threads of the server. Through this interface, you can get how many threads currently exist in the server, and how much data processing capacity each thread has.
 
-Response:
+Response: `Store[]`
 
-```rust
-Vec<Worker {
-    /// The total number of data packets that the turn server has received so
-    /// far.
-    receive_packets: u64,
-    /// The total number of packets sent by the turn server so far.
-    send_packets: u64,
-    /// The total number of packets that the turn server failed to process.
-    failed_packets: u64,
-}>
-```
+#### Store:
+
+| field          | type | description                                                               |
+|----------------|------|---------------------------------------------------------------------------|
+| received_pkts  | u64  | The total number of data packets that the turn server has received so far |
+| send_pkts      | u64  | The total number of packets sent by the turn server so far                |
+| received_bytes | u64  | The total number of data bytes that the turn server has received so far   |
+| send_bytes     | u64  | The total number of bytes sent by the turn server so far                  |
 
 ***
 
@@ -48,11 +36,7 @@ Vec<Worker {
 > get user list.
 > This interface returns the username and a list of addresses used by this user.
 
-Response:
-
-```rust
-HashMap<String, Vec<SocketAddr>>
-```
+Response: `{ [key: string]: SocketAddr[] }`
 
 ***
 
@@ -62,22 +46,14 @@ HashMap<String, Vec<SocketAddr>>
 
 Response:
 
-```rust
-INode {
-    /// Username for the current session.
-    username: String,
-    /// The user key for the current session.
-    password: String,
-    /// The lifetime of the current user.
-    lifetime: u64,
-    /// The active time of the current user, in seconds.
-    timer: u64,
-    /// List of assigned channel numbers.
-    allocated_channels: Vec<u16>,
-    /// List of assigned port numbers.
-    allocated_ports: Vec<u16>,
-}
-```
+| field              | type   | description                                     |
+|--------------------|--------|-------------------------------------------------|
+| username           | String | Username for the current session                |
+| password           | String | The user key for the current session            |
+| lifetime           | u64    | The lifetime of the current user                |
+| timer              | u64    | The active time of the current user, in seconds |
+| allocated_channels | u16[]  | List of assigned channel numbers                |
+| allocated_ports    | u16[]  | List of assigned port numbers                   |
 
 ***
 
@@ -85,8 +61,4 @@ INode {
 > Delete a node under the user.
 > This will cause all information of the current node to be deleted, including the binding relationship, and at the same time terminate the session of the current node and stop forwarding data.
 
-Response:
-
-```rust
-bool
-```
+Response: `bool`
