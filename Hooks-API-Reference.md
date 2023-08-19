@@ -3,11 +3,7 @@
 > request external authentication.
 > This interface will first try to find the internal static certificate table, if not found, then request the external interface for authentication.
 
-Response:
-
-```rust
-String
-```
+Response: `String`
 
 ***
 
