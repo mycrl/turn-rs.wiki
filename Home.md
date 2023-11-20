@@ -1,4 +1,9 @@
 <!--lint disable no-literal-urls-->
+<div align="right">
+  <a href="./README.CN.md">简体中文</a>
+  /
+  <a href="./README.md">English</a>
+</div>
 <div align="center">
   <h1>TURN-RS</h1>
 </div>
@@ -7,7 +12,7 @@
   <strong>TURN Server implemented by ❤️ Rust</strong>
 </div>
 <div align="center">
-  <img src="https://img.shields.io/github/actions/workflow/status/mycrl/turn-rs/cargo-test.yml?branch=main"/>
+  <img src="https://img.shields.io/github/actions/workflow/status/mycrl/turn-rs/tests.yml?branch=main"/>
   <img src="https://img.shields.io/github/license/mycrl/turn-rs"/>
   <img src="https://img.shields.io/github/issues/mycrl/turn-rs"/>
   <img src="https://img.shields.io/github/stars/mycrl/turn-rs"/>
@@ -40,7 +45,7 @@ A pure rust-implemented turn server, different from coturn, provides a more flex
 - external controller api. <sup>([`controller-api`])</sup>
 - static identity in configuration file.
 - only long-term authentication is supported.
-- virtual port support. <sup>(`allocate request does not allocate real udp ports`)</sup>
+- only assign virtual ports.
 
 [`controller-api`]: https://github.com/mycrl/turn-rs/wiki/Controller-API-Reference
 [`hooks-api`]: https://github.com/mycrl/turn-rs/wiki/Hooks-API-Reference
@@ -66,7 +71,10 @@ Please check the example configuration file for details: [turn_server.toml](./tu
 #### Docker
 
 ```bash
+// docker hub
 docker pull quasipaa/turn-server
+// github packages
+docker pull ghcr.io/mycrl/turn-server
 ```
 The custom configuration file overrides the `/etc/turn-server/config.toml` path inside the image through `-v`.
 
