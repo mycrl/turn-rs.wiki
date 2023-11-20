@@ -3,7 +3,8 @@
 > request external authentication.
 > This interface will first try to find the internal static certificate table, if not found, then request the external interface for authentication.
 
-Response: `String`
+Response: `String`  
+Code: `200`
 
 ***
 
@@ -13,40 +14,53 @@ Response: `String`
 
 Request:
 
-```rs
-enum Events<'a> {
-    /// allocate request
-    Allocated {
-        addr: &'a SocketAddr,
-        name: &'a str,
-        port: u16,
-    },
-    /// binding request
-    Binding { 
-        addr: &'a SocketAddr 
-    },
-    /// channel binding request
-    ChannelBind {
-        addr: &'a SocketAddr,
-        name: &'a str,
-        number: u16,
-    },
-    /// create permission request
-    CreatePermission {
-        addr: &'a SocketAddr,
-        name: &'a str,
-        relay: &'a SocketAddr,
-    },
-    /// refresh request
-    Refresh {
-        addr: &'a SocketAddr,
-        name: &'a str,
-        time: u32,
-    },
-    /// node exit
-    Abort { 
-        addr: &'a SocketAddr, 
-        name: &'a str 
-    },
-}
-```
+### Allocated
+> allocate request
+
+| field | type       | description                             |
+|-------|------------|-----------------------------------------|
+| addr  | SocketAddr | node ip address                         |
+| name  | String     | The name used for client authentication |
+| port  | u16        | Request assigned port number            |
+
+### Binding
+> binding request
+
+| field | type       | description                             |
+|-------|------------|-----------------------------------------|
+| addr  | SocketAddr | node ip address                         |
+
+### ChannelBind
+> channel binding request
+
+| field  | type       | description                             |
+|--------|------------|-----------------------------------------|
+| addr   | SocketAddr | node ip address                         |
+| name   | String     | The name used for client authentication |
+| number | u16        | Request assigned channel number         |
+
+### CreatePermission
+> create permission request
+
+| field | type       | description                             |
+|-------|------------|-----------------------------------------|
+| addr  | SocketAddr | node ip address                         |
+| name  | String     | The name used for client authentication |
+| relay | SocketAddr | Relay socket addr                       |
+
+### Refresh
+> refresh request
+
+| field | type       | description                             |
+|-------|------------|-----------------------------------------|
+| addr  | SocketAddr | node ip address                         |
+| name  | String     | The name used for client authentication |
+| time  | u16        | Refresh time number                     |
+
+### Abort
+> node exit
+
+| field  | type       | description                             |
+|--------|------------|-----------------------------------------|
+| addr   | SocketAddr | node ip address                         |
+| name   | String     | The name used for client authentication |
