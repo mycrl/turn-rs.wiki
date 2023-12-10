@@ -4,9 +4,6 @@
   /
   <a href="./README.md">English</a>
 </div>
-<div align="center">
-  <img src="./logo.svg" width="200px"/>
-</div>
 <br/>
 <div align="center">
   <strong>TURN Server implemented by ❤️ Rust</strong>
