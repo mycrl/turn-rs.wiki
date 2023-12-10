@@ -1,6 +1,11 @@
 <!--lint disable no-literal-urls-->
+<div align="right">
+  <a href="./README.CN.md">简体中文</a>
+  /
+  <a href="./README.md">English</a>
+</div>
 <div align="center">
-  <h1>TURN-RS</h1>
+  <img src="./logo.svg" width="200px"/>
 </div>
 <br/>
 <div align="center">
@@ -12,6 +17,9 @@
   <img src="https://img.shields.io/github/issues/mycrl/turn-rs"/>
   <img src="https://img.shields.io/github/stars/mycrl/turn-rs"/>
 </div>
+<div align="center">
+  <sup>RFC: https://datatracker.ietf.org/doc/html/rfc8656</sup>
+</div>
 <br/>
 <br/>
 
@@ -20,7 +28,7 @@ A pure rust-implemented turn server, different from coturn, provides a more flex
 
 ## Who uses it?
 
-* [`Psyai`](https://psyai.com)
+* [`Psyai`](https://psyai.com) <sup>(turn-rs has been in service for more than a year without any faults or downtime.)</sup>
 * [`Faszialespecialist`](https://faszialespecialist.com/)
 
 
@@ -35,12 +43,12 @@ A pure rust-implemented turn server, different from coturn, provides a more flex
 
 ## Features
 
-- udp and tcp transport.
-- webhooks api. <sup>([`hooks-api`])</sup>
-- external controller api. <sup>([`controller-api`])</sup>
-- static identity in configuration file.
-- only long-term authentication is supported.
-- only assign virtual ports.
+- The transport layer supports tcp and udp protocols, and supports binding multiple network cards or interfaces..
+- You can use the WebHooks api, and the turn server can actively notify external services of some events and use external authentication mechanisms. <sup>([`hooks-api`])</sup>
+- External control API, external parties can actively control the turn server and manage sessions.. <sup>([`controller-api`])</sup>
+- Static authentication lists can be used in configuration files.
+- Only long-term authentication mechanisms are supported.
+- Only virtual ports are always allocated and no real system ports are occupied.
 
 [`controller-api`]: https://github.com/mycrl/turn-rs/wiki/Controller-API-Reference
 [`hooks-api`]: https://github.com/mycrl/turn-rs/wiki/Hooks-API-Reference
