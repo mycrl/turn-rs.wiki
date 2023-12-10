@@ -1,25 +1,3 @@
-<!--lint disable no-literal-urls-->
-<div align="right">
-  <a href="./README.CN.md">简体中文</a>
-  /
-  <a href="./README.md">English</a>
-</div>
-<br/>
-<div align="center">
-  <strong>TURN Server implemented by ❤️ Rust</strong>
-</div>
-<div align="center">
-  <img src="https://img.shields.io/github/actions/workflow/status/mycrl/turn-rs/tests.yml?branch=main"/>
-  <img src="https://img.shields.io/github/license/mycrl/turn-rs"/>
-  <img src="https://img.shields.io/github/issues/mycrl/turn-rs"/>
-  <img src="https://img.shields.io/github/stars/mycrl/turn-rs"/>
-</div>
-<div align="center">
-  <sup>RFC: https://datatracker.ietf.org/doc/html/rfc8656</sup>
-</div>
-<br/>
-<br/>
-
 A pure rust-implemented turn server, different from coturn, provides a more flexible external control API and provides the same performance and memory footprint, this project is most compatible with the scenario of using stun/turn server in webrtc.
 
 
