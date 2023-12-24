@@ -1,3 +1,4 @@
+# !The documentation here only applies to version 1.x
 
 ### `/password?addr=[SocketAddr]&name=[String]` `GET`
 > request external authentication.
