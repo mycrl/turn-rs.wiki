@@ -1,3 +1,5 @@
+# !The documentation here only applies to version 1.x
+
 ### `/stats` `GET`
 > get server status.
 
