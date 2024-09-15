@@ -1,1 +1,1 @@
-# !The documentation here only applies to version 1.x, Starting from version 2.0, we began to abandon the use of external documents and try to make the configuration as simple and easy to use as possible. All external APIs have been replaced by grpc. In the new version, you only need to view the proto file.
+ 
